@@ -1,4 +1,4 @@
-import express, { Request, Response, Express } from "express";
+import express, { Request, Response, Express, NextFunction } from "express";
 import { PrismaClient } from "@prisma/client";
 import routes from "./routes";
 import cors from "cors";
@@ -20,7 +20,7 @@ const main = async () => {
     origin: fullClientUrl
   };
   app.use(cors(corsOptions));
-  app.use("/", (req: Request, res: Response, next) => {
+  app.use("/", (req: Request, res: Response, next: NextFunction) => {
     res.set({
       "Access-Control-Allow-Origin": fullClientUrl,
       "Content-Type": "application/json"
